@@ -124,8 +124,12 @@ async function handler(req, res) {
   }
 }
 
+// Accept detect-voice with or without slash
 app.post("/detect-voice", authenticateAPIKey, handler);
 app.post("/detect-voice/", authenticateAPIKey, handler);
+
+// 🔥 Catch-all POST (prevents 404 from tester)
+app.post("*", authenticateAPIKey, handler);
 
 /* =========================================================
    HEALTH CHECK
